@@ -1,24 +1,23 @@
+from core.logger import log
+from core.router import handle
+
+
 def main():
     print("A.C.E. online.")
     print("Type 'help' for available commands.")
     print("Type 'exit' to shut down.")
 
     while True:
-        command = input("\nYou > ").strip().lower()
+        command = input("\nYou > ").strip()
 
-        if command in {"exit", "quit"}:
+        if command.lower() in {"exit", "quit"}:
             print("A.C.E. shutting down.")
             break
 
-        if command == "help":
-            print("Available commands:")
-            print("- help")
-            print("- start lab mode")
-            print("- exit")
-        elif command == "start lab mode":
-            print("Lab Mode command received.")
-        else:
-            print(f"I do not recognize: {command}")
+        response = handle(command)
+        log(command, response)
+        print(f"\nA.C.E. > {response}")
+
 
 if __name__ == "__main__":
     main()
